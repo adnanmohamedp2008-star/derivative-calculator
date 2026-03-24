@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Professional Derivative Calculator</title>
+  
+  <!-- math.js for derivative calculation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+  
+  <!-- MathJax for advanced rendering -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f5;
+      margin: 30px;
+    }
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    #equation {
+      width: 320px;
+      padding: 10px;
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+    #variable {
+      width: 80px;
+      padding: 10px;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px;
+      margin: 4px;
+      font-size: 1em;
+      cursor: pointer;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+      background-color: #fff;
+    }
+    button:hover {
+      background-color: #e0e0e0;
+    }
+    #keyboard {
+      display: grid;
+      grid-template-columns: repeat(6, 60px);
+      justify-content: center;
+      margin-top: 20px;
+    }
+    #result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 1.2em;
+      min-height: 1.5em;
+      color: #000080;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Professional Derivative Calculator</h1>
+
+<input id="equation" placeholder="Enter equation (e.g. sin(x) + log(x))"><br>
+<input id="variable" placeholder="Variable (e.g. x)"><br>
+<button onclick="calc()">Calculate</button>
+<button onclick="clearInput()">Clear</button>
+
+<p id="result"></p>
+
+<!-- Calculator Keyboard -->
+<div id="keyboard">
+  <button onclick="addToInput('x')">x</button>
+  <button onclick="addToInput('y')">y</button>
+  <button onclick="addToInput('(')">(</button>
+  <button onclick="addToInput(')')">)</button>
+  <button onclick="addToInput('^')">^</button>
+  <button onclick="addToInput('/')">/</button>
+
+  <button onclick="addToInput('+')">+</button>
+  <button onclick="addToInput('-')">-</button>
+  <button onclick="addToInput('*')">*</button>
+  <button onclick="addToInput('sin(')">sin</button>
+  <button onclick="addToInput('cos(')">cos</button>
+  <button onclick="addToInput('tan(')">tan</button>
+
+  <button onclick="addToInput('log(')">log</button>
+  <button onclick="addToInput('ln(')">ln</button>
+  <button onclick="addToInput('exp(')">e^</button>
+  <button onclick="addToInput('sqrt(')">√</button>
+  <button onclick="addToInput('pi')">π</button>
+  <button onclick="addToInput('e')">e</button>
+
+  <button onclick="addToInput('^2')">x²</button>
+  <button onclick="addToInput('^3')">x³</button>
+  <button onclick="addToInput('.')">.</button>
+</div>
+
+<script>
+// Add text to input when keyboard button is pressed
+function addToInput(value) {
+  document.getElementById('equation').value += value;
+}
+
+// Clear inputs and result
+function clearInput() {
+  document.getElementById('equation').value = '';
+  document.getElementById('variable').value = '';
+  document.getElementById('result').innerHTML = '';
+}
+
+// Calculate derivative and display it using MathJax
+function calc() {
+  const eq = document.getElementById('equation').value;
+  const v = document.getElementById('variable').value;
+
+  try {
+    let derivative = math.derivative(eq, v);   // Calculate derivative
+    derivative = math.simplify(derivative);    // Simplify
+    document.getElementById('result').innerHTML = `\\(${derivative.toString()}\\)`; 
+    MathJax.typeset();  // Render the math
+  } catch(err) {
+    document.getElementById('result').innerHTML = "Error: Check your equation!";
+  }
+}
+</script>
+
+</body>
+</html>
